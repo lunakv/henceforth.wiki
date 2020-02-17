@@ -15,7 +15,7 @@ Input in the compilation environment is handled by the `Compiler` class. It begi
 ### The control-flow stack
 Some words (such as IF or REPEAT) may wish to alter the point of continuation in the definition. The location of this continuation is often not known at the time this word is encountered. For example, an IF doesn't know where to jump to until a corresponding ELSE/THEN is found. 
 
-To resolve this issue, the _control-flow stack_ is used by the compiler. Whenever a word requires a location based on a yet unknown value, the compiler puts its position on the control-flow stack. Then, when the word resolving that location is encountered, we pop the original position from the stack and resolve the prior word using its `Compile` function. 
+In order to solve this issue, the _control-flow stack_ is used by the compiler. Whenever a word requires a location based on a yet unknown value, the compiler puts its position on the control-flow stack. Then, when the word resolving that location is encountered, we pop the original position from the stack and resolve the prior word using its `Compile` function. 
 
 This implementation requires proper nesting of all such code blocks. At this time, the values on the control-flow stack aren't checked for correctness, and the user is responsible for correctly specifying all their definitions. Overlapping blocks such as `IF ... BEGIN ... THEN ... REPEAT` are an ambiguous condition.
 
