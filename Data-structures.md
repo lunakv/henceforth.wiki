@@ -15,11 +15,11 @@ Since we may want to use the same word in multiple user-created definitions (see
 
 
 ### User-defined words
-Forth provides users with means to define and attach semantic meaning to their words of choice. Each so defined word is represented by the `CustomDefinition` class. This class contains a vector of definitions (or rather, pointers to definitions), which are executed in sequence when this definition is invoked. Non-empty custom definitions can only be created by a `Compiler` (**TODO: add reference to page**). 
+Forth provides users with means to define and attach semantic meaning to their words of choice. Each so defined word is represented by the `CustomDefinition` class. This class contains a vector of definitions (or rather, pointers to definitions), which are executed in sequence when this definition is invoked. Non-empty custom definitions can only be created by a `Compiler` (see [here](https://github.com/lunakv/henceforth/wiki/Run-time-flow#compilation)). 
 
 Since some words (such as "IF") may want to alter the point of continuation as part of their execution, custom definitions provide a reference to an _instruction pointer_ as the third argument of the `Run` function. This argument is ill-defined when this function is called directly through the interpreter, which is why words that modify it are usually available only in the compilation environment.
 
-Definitions that modify the instruction pointer are often dependent on a yet unknown location of another definition. These definitions should derive from the `Branching` class, which is able to receive the proper location once found through the `Compile` function. For more information on how these locations are found and resolved, see **TODO: add reference to page**.
+Definitions that modify the instruction pointer are often dependent on a yet unknown location of another definition. These definitions should derive from the `Branching` class, which is able to receive the proper location once found through the `Compile` function. For more information on how these locations are found and resolved, see [this page](https://github.com/lunakv/henceforth/wiki/Run-time-flow#compilation).
 
 ### Run-time stack arguments
 As mentioned above, most words need access to a stack to operate on. In Forth, there are two stacks accessible by the run-time:
