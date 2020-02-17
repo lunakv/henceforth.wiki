@@ -1,0 +1,16 @@
+## Input interpretation
+User input is supplied through the standard input and is processed by the interpreter as follows:
+1. The `Tokenizer` provides a whitespace separated word token to the interpreter (or a "\n" token indicating end of line).
+2.
+    1. If the token consists solely of a single backslash, anything after it is considered a comment and the rest of the line is skipped.
+    2. If the token consists solely of a single colon, enter the compilation environment (see TODO: add reference).
+    3. Otherwise, try to execute the token.
+3. Continue the above with another token until the end of line is reached
+4. If processing any command on the line produced an exception, print an appropriate error message and skip the rest of the line. Otherwise, print a confirmation message.
+5. Continue parsing on the next line.
+
+## Compilation
+Input in the compilation environment is handled by the `Compiler` class. It begins when a ":" token is encountered and ends with the ";" token. Compilation is invoked via the `AddDefinition` method and, if successful, results in adding a new `CustomDefinition` instance to the provided dictionary.
+
+### The control-flow stack
+Some words (such as "IF" or "REPEAT") may wish to alter the point of continuation in the definition. The location of this continuation is TBD
