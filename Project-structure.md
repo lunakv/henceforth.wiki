@@ -5,6 +5,7 @@
 * `Compiler` and `Interpreter` are home to the actual compiler/interpreter implementations
 * `Tokenizer` provides a simple class used for parsing input
 * `Exceptions` defines a list of exceptions used by this program
+* `examples.fth` contains some simple programs showcasing the usage of Henceforth
 
 ### To implement a new interpretable definition, you must:
 * Add a corresponding child of `Definition` into `Core`
