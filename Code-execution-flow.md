@@ -1,6 +1,6 @@
 ## Input interpretation
 User input is supplied through the standard input and is processed by the interpreter as follows:
-1. The `Tokenizer` provides a whitespace separated word token to the interpreter (or a "\n" token indicating end of line). It also transparently skips line comments and compiler stack comments.
+1. The `Tokenizer` provides a whitespace separated word token to the interpreter (or a "\n" token indicating end of line). It also transparently skips both single line comments and parenthesized comments.
 2.
     1. If the token consists solely of a single colon, enter the compilation state (see [below](https://github.com/lunakv/henceforth/wiki/Code-execution-flow#compilation)).
     2. Otherwise, try to execute the token.
